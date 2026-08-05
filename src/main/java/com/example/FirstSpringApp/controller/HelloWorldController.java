@@ -1,11 +1,9 @@
 package com.example.FirstSpringApp.controller;
 
+import com.example.FirstSpringApp.domain.User;
 import com.example.FirstSpringApp.service.HelloWorldService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/Hello-World")
@@ -22,5 +20,10 @@ public class HelloWorldController {
     @GetMapping("/Nome")
     public String Nome(){
          return helloWorldService.HelloWorldName("paulo");
+    }
+
+    @PostMapping("/HelloWorldPost/{id}")
+    public String HelloWorldPost(@PathVariable("id") String id, @RequestParam(value = "filter", defaultValue = "nenhum") String filter, @RequestBody User body){
+        return "Hello World Post" + body.getName() + id + filter;
     }
 }
